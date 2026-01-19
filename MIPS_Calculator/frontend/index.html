@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MIPS Calculator</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Roboto", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .calculator-container {
+      width: 340px;
+    }
+
+    .calc-card {
+      background: #111827;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    }
+
+    .calc-title {
+      text-align: center;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .mode-select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 12px;
+      font-size: 14px;
+      background: #1f2933;
+      color: #fff;
+    }
+
+    .calc-display {
+      background: #000;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: right;
+      font-size: 22px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 14px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #1f2933;
+      color: #fff;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #374151;
+    }
+
+    .clear-btn {
+      grid-column: span 4;
+      background: #dc2626;
+    }
+
+    .clear-btn:hover {
+      background: #b91c1c;
+    }
+
+    .calc-result {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 18px;
+      min-height: 22px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="calculator-container">
+  <div class="calc-card">
+
+    <h2 class="calc-title">Calculator</h2>
+
+    <!-- MODE SELECT -->
+    <select id="mode" class="mode-select">
+      <option value="0">Integer Mode</option>
+      <option value="1">Float (Single Precision)</option>
+      <option value="2">Double Precision</option>
+    </select>
+
+    <!-- DISPLAY -->
+    <div id="display" class="calc-display">0</div>
+
+    <!-- BUTTONS -->
+    <div class="button-grid">
+      <button onclick="press('7')">7</button>
+      <button onclick="press('8')">8</button>
+      <button onclick="press('9')">9</button>
+      <button onclick="press('/')">/</button>
+
+      <button onclick="press('4')">4</button>
+      <button onclick="press('5')">5</button>
+      <button onclick="press('6')">6</button>
+      <button onclick="press('*')">*</button>
+
+      <button onclick="press('1')">1</button>
+      <button onclick="press('2')">2</button>
+      <button onclick="press('3')">3</button>
+      <button onclick="press('-')">-</button>
+
+      <button onclick="press('0')">0</button>
+      <button onclick="press('.')">.</button>
+      <button onclick="calculate()">=</button>
+      <button onclick="press('+')">+</button>
+
+      <button onclick="clearDisplay()" class="clear-btn">C</button>
+    </div>
+
+    <div id="result" class="calc-result"></div>
+  </div>
+</div>
+
+<script>
+let expression = "";
+
+function press(value) {
+  const mode = document.getElementById("mode").value;
+
+  // Prevent decimal in integer mode
+  if (mode === "0" && value === ".") return;
+
+  // Prevent multiple decimals in one number
+  if (value === "." && expression.split(/[+\-*/]/).pop().includes(".")) return;
+
+  expression += value;
+  document.getElementById("display").innerText = expression || "0";
+}
+
+function clearDisplay() {
+  expression = "";
+  document.getElementById("display").innerText = "0";
+  document.getElementById("result").innerText = "";
+}
+
+function calculate() {
+  const operatorMatch = expression.match(/[+\-*/]/);
+  if (!operatorMatch) {
+    document.getElementById("result").innerText = "Invalid Expression";
+    return;
+  }
+
+  const operator = operatorMatch[0];
+  const parts = expression.split(operator);
+
+  if (parts.length !== 2 || parts[0] === "" || parts[1] === "") {
+    document.getElementById("result").innerText = "Invalid Expression";
+    return;
+  }
+
+  const num1 = parts[0];
+  const num2 = parts[1];
+  const mode = document.getElementById("mode").value;
+
+  fetch("/calculate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ num1, op: operator, num2, mode })
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("result").innerText =
+      data.error ? "Error" : "Result: " + data.result;
+  })
+  .catch(() => {
+    document.getElementById("result").innerText = "Server Error";
+  });
+
+  expression = "";
+  document.getElementById("display").innerText = "0";
+}
+</script>
+
+</body>
+</html>

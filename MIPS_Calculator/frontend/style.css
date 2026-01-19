@@ -1,0 +1,132 @@
+/* ===== General Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #4e4376, #2b5876);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== Calculator Container ===== */
+.calculator-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+}
+
+/* ===== Card Style ===== */
+.calc-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 35px 25px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+/* ===== Title ===== */
+.calc-title {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 25px;
+  color: #4e4376;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+/* ===== Display ===== */
+.calc-display {
+  width: 95%;
+  margin: 0 auto 20px auto;
+  padding: 18px;
+  font-size: 26px;
+  background: linear-gradient(145deg, #e0e0e0, #f9f9f9);
+  border-radius: 15px;
+  text-align: right;
+  border: none;
+  box-shadow: inset 4px 4px 8px rgba(0,0,0,0.1),
+              inset -4px -4px 8px rgba(255,255,255,0.7);
+  transition: 0.3s;
+}
+
+/* ===== Result ===== */
+.calc-result {
+  font-size: 22px;
+  margin-top: 20px;
+  font-weight: 600;
+  color: #333;
+  min-height: 28px;
+}
+
+/* ===== Buttons Grid ===== */
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 10px;
+}
+
+/* ===== Buttons ===== */
+.button-grid button {
+  padding: 18px;
+  font-size: 20px;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(145deg, #6C5B7B, #C06C84);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.button-grid button:hover {
+  background: linear-gradient(145deg, #C06C84, #6C5B7B);
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* ===== Clear Button ===== */
+.clear-btn {
+  grid-column: span 4;
+  background: linear-gradient(145deg, #ff4d4d, #ff1a1a);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.clear-btn:hover {
+  background: linear-gradient(145deg, #ff1a1a, #ff4d4d);
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* ===== Special Buttons (Optional sqrt, pow) ===== */
+.button-grid button.special {
+  background: linear-gradient(145deg, #ffa500, #ff7f50);
+}
+
+.button-grid button.special:hover {
+  background: linear-gradient(145deg, #ff7f50, #ffa500);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 500px) {
+  .calc-card {
+    padding: 25px 15px;
+  }
+
+  .calc-display {
+    font-size: 22px;
+    padding: 15px;
+  }
+
+  .button-grid button {
+    font-size: 18px;
+    padding: 15px;
+  }
+}
